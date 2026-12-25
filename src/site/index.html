@@ -3,164 +3,285 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>notamb · sticky A/B bucketing you paste, not install</title>
+    <title>notamb · A/B tests you paste, not install</title>
     <meta
       name="description"
       content="Configure a copy-paste A/B bucketing snippet: ES module or inline script, JS or TS, optional React hook, exposures to GA4, Umami, the umami-shopify pixel, or the Shopify cart for revenue per variant."
     />
+    <link rel="canonical" href="https://notamb.notambourine.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NoTambourine" />
+    <meta property="og:url" content="https://notamb.notambourine.com/" />
+    <meta property="og:title" content="notamb · A/B tests you paste, not install" />
+    <meta property="og:description" content="Pick your format and trackers, then copy a small A/B testing snippet into your site." />
     <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="brand/logo/export/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="brand/logo/export/apple-touch-icon.png" />
     <link rel="stylesheet" href="brand/fonts.css" />
     <link rel="stylesheet" href="brand/vars.css" />
+    <link rel="stylesheet" href="brand/logo-vars.css" />
     <link rel="stylesheet" href="brand/elements.css" />
     <link rel="stylesheet" href="brand/components.css" />
-    <link rel="stylesheet" href="brand/prose.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <a class="nt-skip" href="#main">Skip to content</a>
-    <header class="nt-header">
-      <a href="https://notambourine.com" class="nt-brand" aria-label="NoTambourine home"
-        ><img src="brand/logo/lockup.svg" alt="" width="465" height="136"
-      /></a>
-      <nav class="nt-header__links" aria-label="Primary">
-        <a href="https://github.com/notambourine/notamb">GitHub</a>
-        <a href="https://github.com/notambourine/umami-shopify">umami-shopify</a>
-      </nav>
-    </header>
-
-    <main id="main" class="page">
-      <div class="intro">
-        <p class="eyebrow">A NoTambourine microlib</p>
-        <h1 class="display">notamb</h1>
-        <p class="lede">
-          Sticky A/B bucketing you paste, not install. <code>notamb('hero')</code> returns a variant,
-          remembers it per browser, and reports the exposure to your analytics.
+    <div class="nt-cover theme-dark">
+      <header class="nt-header">
+        <a href="https://notambourine.com" class="nt-brand" aria-label="NoTambourine home"
+          ><img src="brand/logo/lockup.svg" alt="" width="465" height="136"
+        /></a>
+        <nav class="nt-header__links" aria-label="Primary">
+          <a href="#build">Build a snippet</a>
+          <a href="#use">Use it</a>
+          <a href="#trackers">Trackers</a>
+          <a href="https://github.com/notambourine/notamb">GitHub</a>
+        </nav>
+        <a class="nt-header__cta nt-btn nt-btn--secondary nt-btn--sm" href="https://notambourine.com/tom">Talk to Tom</a>
+      </header>
+      <div class="nt-wrap">
+        <div class="eyebrow">notamb</div>
+        <h1>A/B tests you paste, not install.</h1>
+        <p>
+          <code>notamb('hero')</code> picks a variant, remembers it in the visitor's browser and
+          reports the exposure to the analytics you already run.
         </p>
+        <a class="nt-btn nt-btn--primary nt-btn--lg" href="#build">Build your snippet</a>
       </div>
+    </div>
 
-      <section class="options" aria-label="Snippet options">
-        <fieldset>
-          <legend>Format</legend>
-          <label class="nt-toggle-row">
-            <input class="nt-radio" type="radio" name="format" value="module" checked />
-            <span>ES module</span>
-          </label>
-          <label class="nt-toggle-row">
-            <input class="nt-radio" type="radio" name="format" value="inline" />
-            <span>inline &lt;script&gt;</span>
-          </label>
-        </fieldset>
+    <main id="main">
+      <section class="nt-band theme-light" id="build">
+        <div class="nt-wrap">
+          <h2>Pick your setup and copy the code</h2>
+          <div class="builder">
+            <div class="options" role="group" aria-label="Snippet options">
+              <fieldset>
+                <legend>Format</legend>
+                <label class="nt-toggle-row">
+                  <input class="nt-radio" type="radio" name="format" value="module" checked />
+                  <span>ES module</span>
+                </label>
+                <label class="nt-toggle-row">
+                  <input class="nt-radio" type="radio" name="format" value="inline" />
+                  <span>inline &lt;script&gt;</span>
+                </label>
+              </fieldset>
 
-        <fieldset>
-          <legend>Language</legend>
-          <label class="nt-toggle-row">
-            <input class="nt-radio" type="radio" name="lang" value="js" checked />
-            <span>JavaScript</span>
-          </label>
-          <label class="nt-toggle-row">
-            <input class="nt-radio" type="radio" name="lang" value="ts" />
-            <span>TypeScript</span>
-          </label>
-        </fieldset>
+              <fieldset>
+                <legend>Language</legend>
+                <label class="nt-toggle-row">
+                  <input class="nt-radio" type="radio" name="lang" value="js" checked />
+                  <span>JavaScript</span>
+                </label>
+                <label class="nt-toggle-row">
+                  <input class="nt-radio" type="radio" name="lang" value="ts" />
+                  <span>TypeScript</span>
+                </label>
+              </fieldset>
 
-        <fieldset>
-          <legend>Tracking</legend>
-          <label class="nt-toggle-row">
-            <input class="nt-check" type="checkbox" name="tracker" value="ga4" checked />
-            <span>GA4 (dataLayer)</span>
-          </label>
-          <label class="nt-toggle-row">
-            <input class="nt-check" type="checkbox" name="tracker" value="umami" />
-            <span>Umami (script tag)</span>
-          </label>
-          <label class="nt-toggle-row">
-            <input class="nt-check" type="checkbox" name="tracker" value="umami-shopify" />
-            <span>umami-shopify (Shopify pixel)</span>
-          </label>
-          <label class="nt-toggle-row">
-            <input class="nt-check" type="checkbox" name="tracker" value="shopify-cart" />
-            <span>Shopify cart (revenue per variant)</span>
-          </label>
-        </fieldset>
+              <fieldset>
+                <legend>Tracking</legend>
+                <label class="nt-toggle-row">
+                  <input class="nt-check" type="checkbox" name="tracker" value="ga4" checked />
+                  <span>GA4 (dataLayer)</span>
+                </label>
+                <label class="nt-toggle-row">
+                  <input class="nt-check" type="checkbox" name="tracker" value="umami" />
+                  <span>Umami (script tag)</span>
+                </label>
+                <label class="nt-toggle-row">
+                  <input class="nt-check" type="checkbox" name="tracker" value="umami-shopify" />
+                  <span>umami-shopify (Shopify pixel)</span>
+                </label>
+                <label class="nt-toggle-row">
+                  <input class="nt-check" type="checkbox" name="tracker" value="shopify-cart" />
+                  <span>Shopify cart (revenue per variant)</span>
+                </label>
+              </fieldset>
 
-        <fieldset>
-          <legend>Extras</legend>
-          <label class="nt-toggle-row">
-            <input class="nt-check" type="checkbox" name="hook" />
-            <span>React hook (<code>useNotamb</code>)</span>
-          </label>
-          <label class="nt-toggle-row">
-            <input class="nt-check" type="checkbox" name="min" />
-            <span>minified</span>
-          </label>
-        </fieldset>
-      </section>
+              <fieldset>
+                <legend>Extras</legend>
+                <label class="nt-toggle-row">
+                  <input class="nt-check" type="checkbox" name="hook" />
+                  <span>React hook (<code>useNotamb</code>)</span>
+                </label>
+                <label class="nt-toggle-row">
+                  <input class="nt-check" type="checkbox" name="min" />
+                  <span>minified</span>
+                </label>
+              </fieldset>
+            </div>
 
-      <section class="output" aria-label="Generated snippet">
-        <div class="nt-card snippet">
-          <div class="snippet__head">
-            <span id="filename">notamb.js</span>
-            <button id="copy" class="nt-btn nt-btn--primary" type="button" aria-live="polite">Copy</button>
+            <div class="output">
+              <div class="nt-card snippet theme-dark">
+                <div class="snippet__head">
+                  <span id="filename">notamb.js</span>
+                  <button id="copy" class="nt-btn nt-btn--primary" type="button">
+                    <!-- Lucide copy -->
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                    <span id="copy-label" aria-live="polite">Copy</span>
+                  </button>
+                </div>
+                <pre tabindex="0" aria-label="Snippet code"><code id="code"></code></pre>
+              </div>
+              <p id="hint" class="nt-source"></p>
+            </div>
           </div>
-          <pre tabindex="0" aria-label="Snippet code"><code id="code"></code></pre>
         </div>
-        <p id="hint" class="caption"></p>
       </section>
 
-      <section class="usage nt-prose">
-        <h2>Use it</h2>
-        <pre><code>const variant = notamb('hero');      // 0 or 1, sticky for this browser
+      <section class="nt-band theme-light" id="use">
+        <div class="nt-wrap">
+          <h2>Each visitor keeps the variant they first saw</h2>
+          <div class="nt-pair sticky-pair">
+            <div>
+              <p>
+                The first call picks at random, with equal odds for each variant. The choice is saved in
+                <code>localStorage</code> under <code>notamb:&lt;test&gt;</code>, so later visits in that
+                browser get the same one.
+              </p>
+              <p>
+                The exposure fires once per test per page load. Route changes in a single-page app don't
+                fire it again. Compare unique visitors per variant, not raw events.
+              </p>
+            </div>
+            <table class="visits">
+              <caption class="nt-source">Example: what <code>notamb('hero')</code> returns on each visit</caption>
+              <thead>
+                <tr>
+                  <td></td>
+                  <th scope="col">1st</th>
+                  <th scope="col">2nd</th>
+                  <th scope="col">3rd</th>
+                  <th scope="col">4th</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Visitor A</th>
+                  <td class="arm arm--1">1</td>
+                  <td class="arm arm--1">1</td>
+                  <td class="arm arm--1">1</td>
+                  <td class="arm arm--1">1</td>
+                </tr>
+                <tr>
+                  <th scope="row">Visitor B</th>
+                  <td class="arm arm--0">0</td>
+                  <td class="arm arm--0">0</td>
+                  <td class="arm arm--0">0</td>
+                  <td class="arm arm--0">0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Visitor C</th>
+                  <td class="arm arm--1">1</td>
+                  <td class="arm arm--1">1</td>
+                  <td class="arm arm--1">1</td>
+                  <td class="arm arm--1">1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <pre class="nt-card theme-dark usage" tabindex="0" aria-label="Usage example"><code>const variant = notamb('hero');      // 0 or 1, sticky for this browser
 if (variant === 1) document.body.classList.add('hero-b');
 
-notamb('cta-copy', 3);               // three-way test: 0, 1, or 2</code></pre>
-        <p>
-          Assignment is uniform random, persisted in <code>localStorage</code> under
-          <code>notamb:&lt;test&gt;</code>. The exposure fires once per test per page load, and SPA route
-          changes don't re-fire it. Analyze by unique visitors per variant, not raw events.
-        </p>
-        <h2>Where exposures land</h2>
-        <ul>
-          <li>
-            <strong>GA4</strong>: <code>dataLayer.push({event: 'ab_assigned', notamb_test, notamb_variant})</code>,
-            readable by gtag.js and GTM. Register the two params as
-            <a href="https://developers.google.com/analytics/devguides/collection/ga4/integration"
-              >custom dimensions</a
-            >
-            to report on them.
-          </li>
-          <li>
-            <strong>Umami</strong>: <code>umami.track('ab_assigned', {test, variant})</code>, with a
-            short poll so a deferred Umami script still catches the event.
-          </li>
-          <li>
-            <strong>umami-shopify</strong>:
-            <code>Shopify.analytics.publish('umami:ab', {test, variant})</code>; the
-            <a href="https://github.com/notambourine/umami-shopify">custom pixel</a> forwards each
-            publish to Umami as one <code>ab_assigned</code> event, sequenced after the pageview.
-          </li>
-          <li>
-            <strong>Shopify cart</strong>: <code>POST /cart/update.js</code> with a private
-            <code>__notamb_&lt;test&gt;</code> attribute, so the variant rides through checkout onto
-            the order and you can group revenue by it in the Admin API. Once per session rather than
-            per pageview, because every cart write clears the browser's prefetch cache. Express
-            checkout (Buy It Now, Shop Pay) skips the cart, so those orders carry no attribute.
-          </li>
-        </ul>
+notamb('cta-copy', 3);               // three-way test: 0, 1 or 2</code></pre>
+        </div>
+      </section>
+
+      <section class="nt-band theme-light" id="trackers">
+        <div class="nt-wrap">
+          <h2>Where exposures land</h2>
+          <ul>
+            <li>
+              <h3>GA4</h3>
+              <code>dataLayer.push({event: 'ab_assigned', notamb_test, notamb_variant})</code>
+              <p>
+                Readable by gtag.js and GTM. Register the two params as
+                <a href="https://developers.google.com/analytics/devguides/collection/ga4/integration"
+                  >custom dimensions</a
+                >
+                to report on them.
+              </p>
+            </li>
+            <li>
+              <h3>Umami</h3>
+              <code>umami.track('ab_assigned', {test, variant})</code>
+              <p>A short poll catches the event even when the Umami script loads late.</p>
+            </li>
+            <li>
+              <h3>umami-shopify</h3>
+              <code>Shopify.analytics.publish('umami:ab', {test, variant})</code>
+              <p>
+                The <a href="https://github.com/notambourine/umami-shopify">custom pixel</a> forwards each
+                publish to Umami as one <code>ab_assigned</code> event, after the pageview.
+              </p>
+            </li>
+            <li>
+              <h3>Shopify cart</h3>
+              <code>POST /cart/update.js</code>
+              <p>
+                A private <code>__notamb_&lt;test&gt;</code> attribute rides through checkout onto the
+                order, so you can group revenue by variant in the Admin API. It's sent once per session,
+                because every cart write clears the browser's prefetch cache. Express checkout (Buy It Now,
+                Shop Pay) skips the cart, so those orders carry no attribute.
+              </p>
+            </li>
+          </ul>
+        </div>
       </section>
     </main>
 
-    <!-- #version is filled from variants.json; empty until then, so the footer
-         reads correctly with no script. -->
-    <footer class="nt-footer">
-      <a href="https://notambourine.com" class="nt-brand" aria-label="NoTambourine home"
-        ><img src="brand/logo/lockup.svg" alt="" width="465" height="136"
-      /></a>
-      <p class="nt-footer__legal">
-        <span id="version"></span>MIT · &copy; 2026 NoTambourine
-      </p>
-    </footer>
+    <div class="nt-cover nt-cover--end theme-dark">
+      <div class="nt-wrap">
+        <h2>Read it before you paste it.</h2>
+        <p>
+          notamb is one small MIT-licensed file. The source and tests are on GitHub, and every snippet
+          carries its version.
+        </p>
+        <a class="nt-btn nt-btn--primary nt-btn--lg" href="https://github.com/notambourine/notamb">View on GitHub</a>
+      </div>
+      <footer class="nt-footer">
+        <a href="https://notambourine.com" class="nt-brand" aria-label="NoTambourine home"
+          ><img src="brand/logo/lockup.svg" alt="" width="465" height="136"
+        /></a>
+        <nav class="nt-footer__groups" aria-label="Site">
+          <div>
+            <p class="nt-footer__label">notamb</p>
+            <ul>
+              <li><a href="https://github.com/notambourine/notamb">Source</a></li>
+              <li><a href="https://github.com/notambourine/umami-shopify">umami-shopify</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="nt-footer__label">NoTambourine</p>
+            <ul>
+              <li><a href="https://notambourine.com/beliefs">What we believe</a></li>
+              <li><a href="https://notambourine.com/culture">How we work</a></li>
+              <li><a href="https://notambourine.com/tom">Talk to Tom</a></li>
+            </ul>
+          </div>
+        </nav>
+        <!-- #version is filled from variants.json; empty until then, so the footer
+             reads correctly with no script. -->
+        <p class="nt-footer__legal">
+          <span id="version"></span>MIT · &copy; 2026 NoTambourine · a boutique AI-native engineering agency
+        </p>
+      </footer>
+    </div>
 
     <script src="main.js"></script>
   </body>

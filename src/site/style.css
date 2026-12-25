@@ -1,5 +1,9 @@
 /* Page layout only. Type, color, and components come from
    @notambourine/brand-kit, which scripts/build.mjs copies to brand/. */
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
 }
@@ -9,23 +13,16 @@ code {
   font-variant-ligatures: none;
 }
 
-.page {
+.nt-cover .eyebrow {
+  margin-bottom: var(--sp-5);
+  font-size: var(--fs-h4);
+}
+
+.builder {
   display: grid;
   grid-template-columns: 18rem minmax(0, 1fr);
   gap: var(--sp-10) var(--sp-8);
-  width: min(100% - 2 * var(--gutter), var(--page-max));
-  margin-inline: auto;
-  padding-block: var(--sp-16);
-}
-
-.intro,
-.usage {
-  grid-column: 1 / -1;
-}
-
-.intro .lede {
-  max-width: 42rem;
-  margin-top: var(--sp-4);
+  margin-top: var(--sp-10);
 }
 
 .options {
@@ -88,35 +85,103 @@ legend {
 
 /* Holds the width when the label swaps to "Copied". */
 #copy {
-  min-width: 6rem;
+  min-width: 7.5rem;
 }
 
-.snippet pre {
-  max-height: 36rem;
+pre {
   margin: 0;
-  padding: var(--sp-5);
   overflow: auto;
   font-size: var(--fs-caption);
   line-height: 1.6;
 }
 
+pre code {
+  font-size: inherit;
+}
+
+.snippet pre {
+  max-height: 36rem;
+  padding: var(--sp-5);
+}
+
 /* The card clips an outset ring. */
-.snippet pre:focus-visible {
+pre:focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: -2px;
 }
 
-.snippet pre code {
-  font-size: inherit;
+.sticky-pair {
+  align-items: center;
+  margin-top: var(--sp-10);
 }
 
-#hint {
+/* A short key split across lines reads as two. */
+.sticky-pair code {
+  white-space: nowrap;
+}
+
+.visits {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 6px;
+  table-layout: fixed;
+}
+
+.visits caption {
   margin-top: var(--sp-3);
+  caption-side: bottom;
+  text-align: start;
+}
+
+.visits th {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--fg1);
+}
+
+.visits th[scope='row'] {
+  text-align: start;
+}
+
+.arm {
+  height: 56px;
+  font: var(--fw-bold) var(--fs-h3) / 1 var(--font-display);
+  text-align: center;
+  color: var(--fg1);
+  background: color-mix(in srgb, var(--fg1) 12%, var(--bg));
+}
+
+.arm--1 {
+  color: var(--nt-ink);
+  background: var(--support);
+}
+
+.usage {
+  margin-top: var(--sp-12);
+  font-size: var(--fs-small);
+}
+
+#trackers ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--sp-10) clamp(2rem, 6vw, 5rem);
+  margin: var(--sp-10) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#trackers li > code {
+  display: inline-block;
+  margin-block: var(--sp-3);
+  overflow-wrap: anywhere;
+}
+
+#trackers li > p {
+  max-width: 32em;
 }
 
 @media (max-width: 800px) {
-  .page {
+  .builder {
     grid-template-columns: minmax(0, 1fr);
-    padding-block: var(--sp-10);
   }
 }
