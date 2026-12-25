@@ -1,10 +1,12 @@
 // Slices src/notamb.ts #region blocks into every copy-paste variant and writes
 // dist/ (configurator site + variants.json). The source file is the single
 // truth; nothing generated is checked in.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transform } from 'esbuild';
-import ts from 'typescript';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const SRC = readFileSync(root + 'src/notamb.ts', 'utf8');
@@ -51,7 +53,7 @@ function wrapIife(body) {
   return `(function () {\n${indented}\n\n  window.notamb = notamb;\n})();`;
 }
 
-async function buildVariant(opt) {
+function assemble(opt) {
   const parts = [];
   if (opt.hook) parts.push(region('import:hook'));
   parts.push(region('decl'));
@@ -65,13 +67,42 @@ async function buildVariant(opt) {
   } else {
     code = wrapIife(code);
   }
-  code += '\n';
+  return code + '\n';
+}
 
-  if (opt.lang === 'js') {
-    code = ts.transpileModule(code, {
-      compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext },
-    }).outputText;
+// TypeScript 7 has no in-process transpile API, so every snippet goes through
+// one tsc run. esbuild can't stand in: it drops the comments users read.
+function transpile(sources) {
+  const dir = mkdtempSync(join(tmpdir(), 'notamb-'));
+  try {
+    const files = sources.map((code, i) => {
+      writeFileSync(join(dir, `${i}.ts`), code);
+      return `${i}.ts`;
+    });
+    execFileSync(
+      process.execPath,
+      [
+        root + 'node_modules/typescript/bin/tsc',
+        '--noCheck',
+        '--target',
+        'es2020',
+        '--module',
+        'esnext',
+        '--rootDir',
+        '.',
+        '--outDir',
+        'out',
+        ...files,
+      ],
+      { cwd: dir, stdio: 'inherit' },
+    );
+    return sources.map((_, i) => readFileSync(join(dir, 'out', `${i}.js`), 'utf8'));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
+}
+
+async function finish(opt, code) {
   if (opt.min) {
     code = (await transform(code, { loader: 'js', minify: true, legalComments: 'none' })).code;
   }
@@ -81,24 +112,34 @@ async function buildVariant(opt) {
   return code;
 }
 
-const variants = {};
+const options = [];
 for (const format of ['module', 'inline']) {
   for (const lang of format === 'inline' ? ['js'] : ['js', 'ts']) {
     for (const hook of format === 'inline' ? [false] : [false, true]) {
       for (const trackers of subsets(TRACKERS)) {
         for (const min of lang === 'ts' ? [false] : [false, true]) {
-          const key = [
-            format,
-            lang,
-            hook ? 'hook' : 'plain',
-            trackers.join('+'),
-            min ? 'min' : 'pretty',
-          ].join('.');
-          variants[key] = await buildVariant({ format, lang, hook, trackers, min });
+          options.push({ format, lang, hook, trackers, min });
         }
       }
     }
   }
+}
+
+const jsOptions = options.filter((opt) => opt.lang === 'js');
+const js = transpile(jsOptions.map(assemble));
+const transpiled = new Map(jsOptions.map((opt, i) => [opt, js[i]]));
+
+const variants = {};
+for (const opt of options) {
+  const { format, lang, hook, trackers, min } = opt;
+  const key = [
+    format,
+    lang,
+    hook ? 'hook' : 'plain',
+    trackers.join('+'),
+    min ? 'min' : 'pretty',
+  ].join('.');
+  variants[key] = await finish(opt, transpiled.get(opt) ?? assemble(opt));
 }
 
 rmSync(root + 'dist', { recursive: true, force: true });
