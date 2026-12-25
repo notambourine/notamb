@@ -5,6 +5,7 @@
 - `npm test` — build, then `node --test` against `dist/variants.json` (build is inlined in the script; pretest lifecycle hooks don't fire reliably here)
 - `npm run build` — slice `src/notamb.ts` into `dist/` (site + variants.json)
 - `npm run lint` — oxlint (`.oxlintrc.json`)
+- `npm run typecheck` — tsc over `src/notamb.ts`; the build only strips types
 - `npm run dev` — build + `wrangler dev` (use `run_in_background: true`)
 - `npm run deploy` — build + deploy to Cloudflare Workers
 
