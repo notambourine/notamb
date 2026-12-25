@@ -28,4 +28,4 @@ Sister repo `../umami-shopify` (same workspace): its custom pixel subscribes to 
 
 `NoTambourine` in prose/headers, `notambourine` in slugs/URLs, `NoTambourine LLC` only in LICENSE. Never `Notambourine`.
 
-Site styling follows the notambourine-design system (claude.ai/design project `4048ada7-2c33-491b-9230-618c8fe221b0`); `src/site/style.css` vendors a token subset of its `colors_and_type.css`. Rules that bite: dark by default (`#0B0B0C` canvas, `#141416` cards), pink `#E75A7C` is the only CTA accent (one per screen), mint `#58C9B9` is structural/success only, Roboto Black display + Montserrat accent/buttons + JetBrains Mono code, pill buttons, no gradients, no emoji in UI chrome, sentence case, no exclamation marks.
+Site styling comes from `@notambourine/brand-kit`, pinned exact; the build copies its CSS, fonts, and logo into `dist/brand/`. Read `node_modules/@notambourine/brand-kit/SKILL.md` before changing design or public copy. `src/site/style.css` is page layout only: use the kit's classes and semantic tokens, never a hardcoded color or font, and fix a brand problem in the kit.
