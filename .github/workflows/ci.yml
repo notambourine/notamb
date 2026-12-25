@@ -19,7 +19,7 @@ jobs:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     permissions:
       contents: read
-    timeout-minutes: 10 # install through Socket, then lint, build, and the test suite
+    timeout-minutes: 10 # install through Socket, then lint, typecheck, build, and the test suite
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,4 +32,5 @@ jobs:
           mode: firewall-free
       - run: sfw npm ci
       - run: npm run lint
+      - run: npm run typecheck
       - run: npm test
