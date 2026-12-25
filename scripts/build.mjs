@@ -146,7 +146,7 @@ rmSync(root + 'dist', { recursive: true, force: true });
 mkdirSync(root + 'dist', { recursive: true });
 cpSync(root + 'src/site', root + 'dist', { recursive: true });
 const KIT = root + 'node_modules/@notambourine/brand-kit/';
-for (const path of ['fonts.css', 'vars.css', 'elements.css', 'components.css', 'prose.css', 'fonts', 'logo']) {
+for (const path of ['fonts.css', 'vars.css', 'logo-vars.css', 'elements.css', 'components.css', 'fonts', 'logo']) {
   cpSync(KIT + path, root + 'dist/brand/' + path, { recursive: true });
 }
 const json = JSON.stringify({ version: VERSION, variants });

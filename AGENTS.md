@@ -28,4 +28,4 @@ Sister repo `../umami-shopify` (same workspace): its custom pixel subscribes to 
 
 `NoTambourine` in prose/headers, `notambourine` in slugs/URLs, `NoTambourine LLC` only in LICENSE. Never `Notambourine`.
 
-Site styling comes from `@notambourine/brand-kit`, pinned exact; the build copies its CSS, fonts, and logo into `dist/brand/`. Read `node_modules/@notambourine/brand-kit/SKILL.md` before changing design or public copy. `src/site/style.css` is page layout only: use the kit's classes and semantic tokens, never a hardcoded color or font, and fix a brand problem in the kit.
+Site styling comes from `@notambourine/brand-kit`, pinned exact; the build copies its CSS, fonts, and logo into `dist/brand/`. Read `node_modules/@notambourine/brand-kit/SKILL.md` before changing design or public copy, not the `nt-brand` plugin copy, which can lag the pinned version. `src/site/style.css` is page layout only: use the kit's classes and semantic tokens, never a hardcoded color or font, and fix a brand problem in the kit.

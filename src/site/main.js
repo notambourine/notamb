@@ -7,6 +7,7 @@ const codeEl = document.getElementById('code');
 const filenameEl = document.getElementById('filename');
 const hintEl = document.getElementById('hint');
 const copyBtn = document.getElementById('copy');
+const copyLabel = document.getElementById('copy-label');
 
 const inputs = {
   format: () => document.querySelector('input[name="format"]:checked').value,
@@ -86,9 +87,9 @@ function restoreFromHash() {
 
 copyBtn.addEventListener('click', async () => {
   await navigator.clipboard.writeText(codeEl.textContent);
-  copyBtn.textContent = 'Copied';
+  copyLabel.textContent = 'Copied';
   setTimeout(() => {
-    copyBtn.textContent = 'Copy';
+    copyLabel.textContent = 'Copy';
   }, 1200);
 });
 
